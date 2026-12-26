@@ -10,6 +10,8 @@
 
 [Français](#français) · [English](#english) · [ROMs](roms/README.md) · [Connexion / Connection](docs/SETUP.md) · [Clavier / Keyboard](docs/CONTROLS.md)
 
+[Tests pas à pas sur PC / Step-by-step PC diagnostics (English)](diagnostics/)
+
 ## Français
 
 Typestar TTY est un firmware dédié qui transforme une **Canon Typestar 7 (S-70)** ou une **Typestar 6-II (S-61) modifiée pour le port série** en terminal papier. Le texte envoyé par l'ordinateur s'imprime sur le papier thermique ; les frappes sur le clavier de la Canon repartent vers l'ordinateur. Le firmware démarre directement dans ce mode.
