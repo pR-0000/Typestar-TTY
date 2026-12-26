@@ -1,6 +1,6 @@
 ; Typestar TTY for BASIC 0.4.100-dev on HD6301Y/NH7-0815.
 ; State is outside Canon printer scratch, the cache and the CPU stack.
-BAUDCOUNT EQU 5
+BAUDCOUNT EQU 10
 RXBUF   EQU $3600               ; 255 usable entries, indexed modulo 256
 TXBUF   EQU $3700               ; 31 usable keyboard entries
 TEXTBUF EQU $3720               ; 24 glyphs per thermal transaction
@@ -47,9 +47,14 @@ UITXLAST EQU $377B
 UITMP   EQU $377C
 UINUM   EQU $377D
 RXDETAIL EQU $377E
-UITMPPTR EQU $37B6
+UITMPPTR EQU $37BC
 ECHOQUEUE EQU $3780
 PREVIEWBUF EQU $37A0
 MENUEDIT EQU $37B0
 LCDTEXT EQU $37C0
-TSTATEEND EQU $37E0
+KEYDIRTY EQU $37BB
+KEYLEN EQU $37B8
+QUIETTICKS EQU $37B9
+IDLESEL EQU $37BA
+KEYBUF EQU $37E0                ; 30 printable keys plus room for LCD padding
+TSTATEEND EQU $3800

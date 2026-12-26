@@ -4,6 +4,12 @@
 
 ## Français
 
+### Saisie locale
+
+Dans CODE + ESPACE, sélectionnez **LCD VIEW**. OFF affiche le statut, RX les données reçues. KEYS (K>) affiche les 29 derniers caractères et transmet chaque touche immédiatement. La correction effective dépend alors du PC. EDIT (E>) garde la ligne localement. BACKSPACE supprime le dernier caractère, CODE+U efface la ligne, RETURN envoie le texte et la fin de ligne. BREAK annule la saisie et envoie Ctrl+C. Les autres commandes de contrôle sont ignorées en EDIT. À 29 caractères, ! remplace le curseur et les frappes imprimables supplémentaires sont ignorées. Attendez la fin de la transmission précédente avant de valider la suivante. En cas de TX PAUSED, reprenez le flux puis réessayez RETURN.
+
+EDIT ignore l'écho papier local. Appliquer le menu efface la ligne en attente. **Désactivez KEYS, EDIT et PAPER ECHO avant de taper un mot de passe.** PRINT IDLE règle le délai avant impression d'un fragment reçu sans fin de ligne. Le seuil de 24 caractères et les fins de ligne déclenchent toujours l'impression.
+
 ### Le clavier au quotidien
 
 | Touche Canon | Action |
@@ -23,16 +29,17 @@ L'écho papier est **désactivé au démarrage** : l'hôte renvoie normalement l
 
 1. Ouvrez le menu avec **CODE + ESPACE**. Le terminal demande au PC de suspendre l'envoi ; le texte déjà en attente reste tamponné.
 2. Choisissez un réglage avec **haut / bas**, puis sa valeur avec **gauche / droite**.
-3. Appuyez sur **RETURN** pour appliquer les six réglages. **MARGIN RELEASE**, **CODE + MARGIN RELEASE** ou **CODE + ESPACE** annulent les modifications.
+3. Appuyez sur **RETURN** pour appliquer les sept réglages. **MARGIN RELEASE**, **CODE + MARGIN RELEASE** ou **CODE + ESPACE** annulent les modifications.
 
 | Réglage LCD | Valeurs | Au démarrage |
 | --- | --- | --- |
-| `BAUD` | 1200 / 2400 / 7812 / 15625 / 31250 | 1200 |
+| `BAUD` | 1200 / 2400 / 7812 / 15625 / 31250 / 600 / 300 / 150 / 110 / 100 | 1200 |
 | `FORMAT` | 8N1 / 7E1 | 8N1 |
 | `FLOW` | RTS / XON / BOTH | RTS |
 | `RETURN` | CR / CRLF | CR |
 | `PAPER ECHO` | OFF / ON | OFF |
-| `RX PREVIEW` | OFF / ON | OFF |
+| `LCD VIEW` | OFF / RX / KEYS / EDIT | OFF |
+| `PRINT IDLE` | 800 / 200 / 2000 ms | 800 ms |
 
 `RTS` correspond au contrôle matériel RTS/CTS. `XON` active le contrôle logiciel XON/XOFF ; `BOTH` permet les deux. Le signal matériel de pause Canon reste piloté dans tous les modes. Avec XON, l'hôte peut utiliser seulement le contrôle logiciel.
 
@@ -46,7 +53,7 @@ Les réglages sont conservés **jusqu'au redémarrage**. Celui-ci rétablit **12
 
 Le début de la ligne indique le débit, la trame et le contrôle de flux. `R+` / `T+` signalent une activité récente en réception / émission ; `R-` / `T-` indiquent l'absence d'activité pendant l'intervalle précédent. `Q000` donne le nombre d'octets reçus encore en file. `HOST` signifie que l'hôte gère l'écho ; `LOCAL` indique que l'écho papier local est activé.
 
-Avec `RX PREVIEW ON`, la seconde moitié du LCD montre les **16 derniers caractères ASCII reçus** à la place des détails TX/file/écho. Les frappes locales ne sont jamais recopiées dans cet aperçu. Un mot de passe peut toutefois s'y voir si l'hôte le renvoie : son masquage dépend de l'hôte et de la désactivation de l'écho papier local.
+Avec `LCD VIEW RX`, la seconde moitié du LCD montre les **16 derniers caractères ASCII reçus** à la place des détails TX/file/écho. Les frappes locales ne sont jamais recopiées dans cet aperçu. Un mot de passe peut toutefois s'y voir si l'hôte le renvoie : son masquage dépend de l'hôte et de la désactivation de l'écho papier local.
 
 Les mises à jour d'état sont regroupées environ deux fois par seconde après une activité. Avant chaque réécriture du LCD, le firmware demande une courte pause à l'hôte pour éviter de perdre des octets pendant l'accès écran. L'impression reste prioritaire ; cet affichage n'est pas un moniteur instantané du port.
 
@@ -63,6 +70,12 @@ Les mises à jour d'état sont regroupées environ deux fois par seconde après 
 Les erreurs série restent affichées pour permettre le diagnostic. Réappliquer les paramètres depuis le menu les efface ; les octets perdus ne sont pas retransmis automatiquement.
 
 ## English
+
+### Local typing
+
+Use CODE + SPACE to choose **LCD VIEW**. OFF shows status and RX previews incoming data. KEYS (K>) shows the last 29 typed characters and sends each key immediately. The host handles actual corrections. EDIT (E>) holds a line locally. BACKSPACE removes the last character, CODE+U clears the line and RETURN sends it with the selected line ending. BREAK clears the line and sends Ctrl+C. Other control commands are ignored in EDIT. At 29 characters the cursor changes to ! and extra printable keys are ignored. Wait for the previous line to drain. If TX PAUSED appears, resume flow and retry RETURN.
+
+EDIT skips local paper echo. Applying setup discards pending edits. **Turn off KEYS, EDIT and PAPER ECHO before typing passwords.** PRINT IDLE adjusts the delay before printing an unfinished fragment. Line endings and the 24-character threshold still trigger printing.
 
 ### Everyday keys
 
@@ -83,16 +96,17 @@ Paper echo is **off at boot**. The host normally echoes characters to paper and 
 
 1. Press **CODE + SPACE**. The terminal asks the host to pause; queued received text is retained.
 2. Select a field with **up / down**, and its value with **left / right**.
-3. Press **RETURN** to apply all six values. **MARGIN RELEASE**, **CODE + MARGIN RELEASE** or **CODE + SPACE** cancel the changes.
+3. Press **RETURN** to apply all seven values. **MARGIN RELEASE**, **CODE + MARGIN RELEASE** or **CODE + SPACE** cancel the changes.
 
 | LCD setting | Values | At startup |
 | --- | --- | --- |
-| `BAUD` | 1200 / 2400 / 7812 / 15625 / 31250 | 1200 |
+| `BAUD` | 1200 / 2400 / 7812 / 15625 / 31250 / 600 / 300 / 150 / 110 / 100 | 1200 |
 | `FORMAT` | 8N1 / 7E1 | 8N1 |
 | `FLOW` | RTS / XON / BOTH | RTS |
 | `RETURN` | CR / CRLF | CR |
 | `PAPER ECHO` | OFF / ON | OFF |
-| `RX PREVIEW` | OFF / ON | OFF |
+| `LCD VIEW` | OFF / RX / KEYS / EDIT | OFF |
+| `PRINT IDLE` | 800 / 200 / 2000 ms | 800 ms |
 
 `RTS` means RTS/CTS hardware flow control. `XON` enables software XON/XOFF; `BOTH` supports both. The Canon hardware pause output remains driven in every mode. With XON enabled the host may use software flow control alone.
 
@@ -106,7 +120,7 @@ Settings last **until restart**. Restart restores **1200 baud, 8N1 and RTS/CTS**
 
 The first fields show baud, framing and flow control. `R+` / `T+` mean recent RX / TX activity; a minus means no activity during the previous interval. `Q000` is the receive queue length. `HOST` means host echo; `LOCAL` means local paper echo is enabled.
 
-With `RX PREVIEW ON`, the second half shows the **last 16 received ASCII characters** instead of TX/queue/echo details. Local keystrokes are never copied into the preview. A host that echoes a password can still reveal it; password hiding depends on host behavior and keeping local paper echo disabled.
+With `LCD VIEW RX`, the second half shows the **last 16 received ASCII characters** instead of TX/queue/echo details. Local keystrokes are never copied into the preview. A host that echoes a password can still reveal it; password hiding depends on host behavior and keeping local paper echo disabled.
 
 Status updates are coalesced to about twice a second after activity. The host is paused briefly before LCD access to protect reception. Printing has priority, so this is not an instantaneous serial monitor.
 

@@ -4,13 +4,19 @@
 
 **Turn a Canon Typestar into a bidirectional hardcopy terminal.**
 
-**v1.0.0** · HD6301 · 1200–31250 bauds / baud · Documentation FR / EN
+**v1.1.0-beta.1** · HD6301 · 1200–31250 bauds / baud · Documentation FR / EN
 
-[**Télécharger / Download v1.0.0**](https://github.com/pR-0000/Typestar-TTY/releases/tag/v1.0.0)
+[**Télécharger / Download stable v1.0.0**](https://github.com/pR-0000/Typestar-TTY/releases/tag/v1.0.0)
 
 [Français](#français) · [English](#english) · [ROMs](roms/README.md) · [Connexion / Connection](docs/SETUP.md) · [Clavier / Keyboard](docs/CONTROLS.md)
 
 [Tests pas à pas sur PC / Step-by-step PC diagnostics (English)](diagnostics/)
+
+**Version expérimentale / Experimental firmware** · [ROMs](roms/) · [LCD et réglages / LCD and setup](docs/CONTROLS.md)
+
+CODE + ESPACE → LCD VIEW → EDIT pour corriger 29 caractères avant envoi. KEYS affiche la frappe au fil de la transmission. Désactivez ces modes avant un mot de passe. Validation sur machine en cours. Compatibilité NH7-0771 inconnue.
+
+CODE + SPACE → LCD VIEW → EDIT to correct up to 29 characters before sending. KEYS displays live keystrokes. Disable these views before typing passwords. Hardware validation pending, including low baud rates and interactive echo. NH7-0771 compatibility is unknown.
 
 ## Français
 
@@ -53,7 +59,7 @@ Prévoyez du **papier thermique**, une **ROM IC8 compatible** et un **câble sé
 - Impression ASCII sur **72 colonnes**, avec retour automatique à la ligne.
 - Transmission des frappes sans attendre une ligne complète.
 - Réception pendant l'impression, avec tampon et pauses RTS/CTS ou XON/XOFF.
-- Débits **1200, 2400, 7812, 15625 et 31250 bauds** ; trames **8N1 et 7E1**.
+- Débits **100, 110, 150, 300, 600, 1200, 2400, 7812, 15625 et 31250 bauds** ; trames **8N1 et 7E1**.
 - Menu local sur le **LCD 32 caractères** : liaison, fin de ligne, écho papier et aperçu reçu.
 - Gestion CR, LF et CRLF, tabulations et retour arrière sur le texte encore tamponné.
 - Impression des invites sans fin de ligne, telles que `login:` et `C:\>`.
@@ -67,8 +73,8 @@ Les deux fichiers contiennent **le même firmware autonome**. Choisissez leur ta
 
 | Puce à programmer | Image à utiliser |
 | --- | --- |
-| OneROM en mode 27C256, ou 27C256 / W27C256 compatible | [**32 Ko**](roms/typestar-tty-1.0.0-32k.bin?raw=true) |
-| W27C512 / 27C512 compatible | [**64 Ko miroir**](roms/typestar-tty-1.0.0-64k-mirror.bin?raw=true) |
+| OneROM en mode 27C256, ou 27C256 / W27C256 compatible | [**32 Ko**](roms/typestar-tty-1.1.0-beta.1-32k.bin?raw=true) |
+| W27C512 / 27C512 compatible | [**64 Ko miroir**](roms/typestar-tty-1.1.0-beta.1-64k-mirror.bin?raw=true) |
 
 L'image 64 Ko contient deux copies identiques des 32 Ko. Tous les réglages série restent accessibles depuis le menu de la Canon.
 
@@ -152,7 +158,7 @@ You need **thermal paper**, a **compatible IC8 ROM**, and a **serial cable desig
 - **72-column ASCII printing** with automatic line wrapping.
 - Keystroke transmission without waiting for a complete line.
 - Buffered reception during printing, paced by RTS/CTS or XON/XOFF.
-- **1200, 2400, 7812, 15625 and 31250 baud**; **8N1 and 7E1** framing.
+- **100, 110, 150, 300, 600, 1200, 2400, 7812, 15625 and 31250 baud**; **8N1 and 7E1** framing.
 - Local setup on the **32-character LCD**, including link settings, line endings, paper echo and RX preview.
 - CR, LF and CRLF handling, tabs, and backspace within pending text.
 - Printing of prompts without a line ending, such as `login:` and `C:\>`.
@@ -166,8 +172,8 @@ Both files contain **the same standalone firmware**. Choose by chip size; **no B
 
 | Chip | Image |
 | --- | --- |
-| OneROM in 27C256 mode, or a compatible 27C256 / W27C256 | [**32 KB**](roms/typestar-tty-1.0.0-32k.bin?raw=true) |
-| Compatible W27C512 / 27C512 | [**64 KB mirror**](roms/typestar-tty-1.0.0-64k-mirror.bin?raw=true) |
+| OneROM in 27C256 mode, or a compatible 27C256 / W27C256 | [**32 KB**](roms/typestar-tty-1.1.0-beta.1-32k.bin?raw=true) |
+| Compatible W27C512 / 27C512 | [**64 KB mirror**](roms/typestar-tty-1.1.0-beta.1-64k-mirror.bin?raw=true) |
 
 The 64 KB file contains two identical 32 KB copies. All serial settings are available in the Canon menu.
 

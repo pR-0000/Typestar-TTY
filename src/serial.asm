@@ -8,8 +8,12 @@ TTYUART CLR $11
         ABX
         LDAA ,X
         STAA $1C
+        CLR $1D                 ; restart Timer 2 at the new period
         LDAA #$10
-        STAA $1B
+        CMPB #8
+        BCS TUARTCLOCK
+        INCA                    ; CKS=01: E/8 for 110 and 100 baud
+TUARTCLOCK STAA $1B
         LDAA #$24
         TST FRAMESEL
         BEQ TUARTMODE
@@ -37,7 +41,9 @@ TSETTLE DEX
         JMP TTYSTOP
 TUARTGO JMP TTYGO
 ; Same hardware rates as BASIC / Studio. Zero is a valid divider: 31250.
-TDIVIDERS FCB 25,12,3,1,0
+TDIVIDERS FCB 25,12,3,1,0,51,103,207,35,38
+; 50 ms slices. Allow for an in-flight TX byte, XOFF and peer response.
+TGUARDS FCB 1,1,1,1,1,2,3,5,7,7
 
 ; One service call returns immediately. Only this path touches ring pointers.
 ; Check TRCSR2 before RDR so it also reports and clears parity errors.
@@ -165,7 +171,13 @@ TTYQUIET INC TPRINTBUSY
         TST FLOW
         BNE TQUIETCLOCK
         JSR TTYSTOP
-TQUIETCLOCK LDD $09
+TQUIETCLOCK EQU *
+TGUARD  LDAB BAUDSEL
+        LDX #TGUARDS
+        ABX
+        LDAA ,X
+        STAA QUIETTICKS
+TGUARDNEXT LDD $09
         STD TWIRETIME
 TQUIETWAIT JSR TTYSERVICE
         JSR TTYKEY
@@ -173,6 +185,8 @@ TQUIETWAIT JSR TTYSERVICE
         SUBD TWIRETIME
         SUBD #50000              ; about 50 ms at the 1 MHz E clock
         BCS TQUIETWAIT
+        DEC QUIETTICKS
+        BNE TGUARDNEXT
         RTS
 
 ; Keep the physical printer wait bounded while servicing the UART. Preserve

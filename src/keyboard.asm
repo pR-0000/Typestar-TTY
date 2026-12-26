@@ -140,13 +140,19 @@ TKEYCHAR CMPA #3
         BHI TKEYASCII
         LDAB KRAW
         BMI TKEYACCEPT
-        BRA TKEYEND
+        BRA TKEYEARLY
 TKEYASCII EQU *
         CMPA #32
-        BCS TKEYEND
+        BCS TKEYEARLY
         CMPA #126
-        BHI TKEYEND
+        BHI TKEYEARLY
 TKEYACCEPT STAA TMPKEY
+        LDAB PREVIEWSEL
+        CMPB #3
+        BNE TKEYLIVE
+        JSR TEDIT
+        BRA TKEYEND
+TKEYLIVE EQU *
         ; Reserve two TX slots before queuing CRLF. No partial key packet.
         LDAA TXTAIL
         SUBA TXHEAD
@@ -166,7 +172,12 @@ TKEYACCEPT STAA TMPKEY
         BRA TKEYQUEUED
 TKEYONE LDAA TMPKEY
 TKEYQUEUED JSR TKEYPUT
-        TST ECHOSEL
+        LDAB PREVIEWSEL
+        CMPB #2
+        BNE TKEYECHO
+        LDAA TMPKEY
+        JSR TTRACK
+TKEYECHO TST ECHOSEL
         BEQ TKEYEND
         LDAB EHEAD
         INCB
@@ -218,4 +229,83 @@ TTYMAPREAD PSHB
         BMI TMAPDEFAULT
         JMP $4D5B
 TMAPDEFAULT JMP $4D78
+; EDIT queues no printable bytes until RETURN. Leave the line intact if
+; the previous line is still draining. BREAK clears it and sends Ctrl+C.
+TEDIT   CMPA #13
+        BEQ TCOMMIT
+        CMPA #3
+        BNE TTRACK
+        JSR TCLEARKEY
+        LDAA TXHEAD
+        INCA
+        ANDA #31
+        CMPA TXTAIL
+        BEQ TEDITBUSY
+        LDAA #3
+        JMP TKEYPUT
+TCOMMIT LDAA TXHEAD
+        CMPA TXTAIL
+        BNE TEDITBUSY
+        LDAA UIERROR
+        ANDA #$DF
+        STAA UIERROR
+        CLR TXTAIL
+        CLR TXHEAD
+        LDX #KEYBUF
+TCOPYKEY LDAB TXHEAD
+        CMPB KEYLEN
+        BEQ TEDITCR
+        LDAA ,X
+        PSHX
+        JSR TKEYPUT
+        JSR TTYSERVICE
+        PULX
+        INX
+        BRA TCOPYKEY
+TEDITCR LDAA #13
+        JSR TKEYPUT
+        TST RETURNSEL
+        BEQ TCLEARKEY
+        LDAA #10
+        JSR TKEYPUT
+        BRA TCLEARKEY
+TEDITBUSY LDAA UIERROR
+        ORAA #32
+        STAA UIERROR
+        BRA TKEYDIRTY
+TTRACK  CMPA #13
+        BEQ TCLEARKEY
+        CMPA #3
+        BEQ TCLEARKEY
+        CMPA #21
+        BEQ TCLEARKEY
+        CMPA #8
+        BEQ TERASEKEY
+        CMPA #32
+        BCS TTRACKRET
+        CMPA #126
+        BHI TTRACKRET
+        LDAB KEYLEN
+        CMPB #29                ; reserve CRLF in the 31-byte TX queue
+        BCS TAPPEND
+        LDAB PREVIEWSEL
+        CMPB #3
+        BEQ TTRACKRET           ; full EDIT line shows a visible limit mark
+        JSR TSCROLLKEYS
+        LDAB #28
+        STAB KEYLEN
+TAPPEND LDX #KEYBUF
+        ABX
+        STAA ,X
+        INC KEYLEN
+        BRA TKEYDIRTY
+TERASEKEY TST KEYLEN
+        BEQ TTRACKRET
+        DEC KEYLEN
+        BRA TKEYDIRTY
+TCLEARKEY CLR KEYLEN
+TKEYDIRTY LDAA #1
+        STAA KEYDIRTY
+        STAA UIUPDATE
+TTRACKRET RTS
 TTYKEYEND EQU *

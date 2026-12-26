@@ -30,11 +30,18 @@ Pour une liaison 7E1, réglez le logiciel sur **7 bits, parité paire, 1 bit d'a
 
 | Valeur à choisir sur la Canon et le PC | Débit Canon calculé |
 | --- | --- |
+| 100 | 100,160 |
+| 110 | 108,507 |
+| 150 | 150,240 |
+| 300 | 300,481 |
+| 600 | 600,962 |
 | 1200 | 1201,923 bauds |
 | 2400 | 2403,846 bauds |
 | 7812 | 7812,5 bauds |
 | 15625 | 15625 bauds |
 | 31250 | 31250 bauds |
+
+Les modes 100 et 110 utilisent E/8. Vérifiez la prise en charge par votre adaptateur. Les trames restent 8N1 ou 7E1. Validation matérielle en attente.
 
 7812, 15625 et 31250 sont les mêmes débits natifs que dans Typestar BASIC. Votre logiciel et votre adaptateur série doivent accepter la valeur choisie. Les débits usuels proposés dans une liste de logiciel ne sont pas des valeurs de remplacement.
 
@@ -122,7 +129,9 @@ For 7E1, select **7 data bits, even parity, 1 stop bit**. In miniterm, use `--pa
 
 ### Baud rates and flow control
 
-Use **1200, 2400, 7812, 15625 or 31250** on both ends. The table in the French section lists the calculated Canon rates. The higher values are native BASIC/Canon clock rates and require host/adapter support.
+The 100 and 110 settings use Timer 2 at E/8. Actual rates are 100.16 and 108.51 baud. Check adapter support. Framing remains 8N1 or 7E1. These modes need hardware validation.
+
+Use **100, 110, 150, 300, 600, 1200, 2400, 7812, 15625 or 31250** on both ends. The table in the French section lists the calculated Canon rates. The higher values are native BASIC/Canon clock rates and require host/adapter support.
 
 Finish the current transfer, choose BAUD in CODE+SPACE setup and press RETURN. Reopen the PC port at the selected rate; for example:
 

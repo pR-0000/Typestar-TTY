@@ -79,8 +79,11 @@ TTYIDLE TST TCOUNT
         LDD $09
         STD TCLOCK
         INC TIDLE
+        LDAB IDLESEL
+        LDX #IDLETICKS
+        ABX
         LDAA TIDLE
-        CMPA #4
+        CMPA ,X
         BCS TTYMAIN
         JSR TTYFLUSH
         BRA TTYMAIN
@@ -238,4 +241,67 @@ THALT   JSR TTYFAULTTX           ; allow a pending XOFF to leave the UART
         BRA THALT
 PAPERERROR FCC "TTY PAPER ERROR - RESTART"
         FCB 0
+IDLETICKS FCB 16,4,40
+; Full 32-cell preview. Prefix, up to 29 keys, then cursor/limit.
+UISHOWKEYS LDX #LCDTEXT
+        LDAA #'K'
+        LDAB PREVIEWSEL
+        CMPB #3
+        BNE UIPREFIX
+        LDAA #'E'
+UIPREFIX STAA ,X
+        LDAA #'>'
+        STAA 1,X
+        INX
+        INX
+        LDAB KEYLEN
+        BEQ UICURSOR
+UISHOWNEXT LDAA KEYBUF-LCDTEXT-2,X
+        STAA ,X
+        INX
+        PSHX
+        PSHB
+        JSR TTYSERVICE
+        PULB
+        PULX
+        DECB
+        BNE UISHOWNEXT
+UICURSOR LDAA #'_'
+        LDAB KEYLEN
+        CMPB #29
+        BNE UIMARK
+        LDAB PREVIEWSEL
+        CMPB #3
+        BNE UIMARK
+        LDAA #'!'
+UIMARK  STAA ,X
+        RTS
+
+TSCROLLKEYS PSHA
+        LDX #KEYBUF
+TSCROLLNEXT LDAA 1,X
+        STAA ,X
+        INX
+        PSHX
+        JSR TTYSERVICE
+        PULX
+        CPX #KEYBUF+28
+        BNE TSCROLLNEXT
+        PULA
+        RTS
+
+; Same LCD command and data routines as the retained redraw at $5B32.
+; Service the UART between cells, including bytes already on the wire.
+TTYPOLLLCD LDAA #$80
+        JSR $5ACB
+        LDX #LCDBUF
+TLCDCELL LDAA ,X
+        JSR $5ADB
+        PSHX
+        JSR TTYSERVICE
+        PULX
+        INX
+        CPX #LCDBUF+32
+        BNE TLCDCELL
+        RTS
 TTYMAINEND EQU *
